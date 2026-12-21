@@ -25,8 +25,8 @@ CONFIG_FILE = (
 )
 
 DEFAULT_OFFLINE_ZIP_URL = (
-    "https://cdn.discordapp.com/attachments/1565420348084850698/1571984730386079755/"
-    "Warzone_Offline_Plus_v1.5.zip?ex=6b298b5d&is=6b2839dd&hm=5d9c6e05a01aee8c79b58020c9132d2052b6036e49b8e32ce2f9a2b9a69ee828"
+    "https://github.com/sketchhitachi/cod-warzone-offline-launcher/releases/download/"
+    "v1.5-offline-plus/Warzone_Offline_Plus_v1.5.zip"
 )
 
 DEFAULT_CONFIG = {
@@ -246,7 +246,6 @@ def fit_image_to_box(img, target_w: int, target_h: int, mode: str):
 
 
 class AnimeLauncherApp:
-    # White glass frost palette
     GLASS_BASE = "#EEF2F7"
     GLASS_PANEL = "#F8FAFC"
     GLASS_CARD = "#FFFFFF"
@@ -665,7 +664,6 @@ class AnimeLauncherApp:
             fitted = fit_image_to_box(self.raw_bg_image, w, h, mode)
             blurred = fitted.filter(ImageFilter.GaussianBlur(radius=3.5))
             tint = float(self.tint_scale.get()) if hasattr(self, "tint_scale") else 0.32
-            # White glass frost overlay
             overlay = Image.new("RGBA", (w, h), (248, 250, 252, int(255 * tint)))
             composed = Image.alpha_composite(blurred.convert("RGBA"), overlay)
             composed = ImageEnhance.Brightness(composed).enhance(1.06)
